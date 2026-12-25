@@ -81,7 +81,7 @@ process-wrap = { version = "10", optional = true, default-features = false, feat
 
 [target."cfg(windows)".dependencies]
 process-wrap = { version = "10", optional = true, default-features = false, features = ["creation-flags", "job-object", "kill-on-drop", "tokio1"] }
-windows = { version = "0.62", default-features = false, features = ["Win32_System_Threading"] }
+windows = { version = "0.101", default-features = false, features = ["Win32_System_Threading"] }
 
 [[test]]
 name = "mcp_extension"
