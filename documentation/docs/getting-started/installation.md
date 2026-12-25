@@ -1,0 +1,463 @@
+---
+sidebar_position: 1
+---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+import { RateLimits } from '@site/src/components/RateLimits';
+import { OnboardingProviderSetup } from '@site/src/components/OnboardingProviderSetup';
+import { ModelSelectionTip } from '@site/src/components/ModelSelectionTip';
+import MacDesktopInstallButtons from '@site/src/components/MacDesktopInstallButtons';
+import WindowsDesktopInstallButtons from '@site/src/components/WindowsDesktopInstallButtons';
+import LinuxDesktopInstallButtons from '@site/src/components/LinuxDesktopInstallButtons';
+import { PanelLeft } from 'lucide-react';
+
+# Install batak
+
+<Tabs>
+  <TabItem value="mac" label="macOS" default>
+    Choose to install the Desktop and/or CLI version of batak:
+
+    <Tabs groupId="interface">
+      <TabItem value="ui" label="batak Desktop" default>
+        Install batak Desktop directly from the browser or with [Homebrew](https://brew.sh/).
+
+        <h3 style={{ marginTop: '1rem' }}>Option 1: Install via Download</h3>
+        <MacDesktopInstallButtons/>
+
+        <div style={{ marginTop: '1rem' }}>
+          1. Unzip the downloaded zip file.
+          2. Run the executable file to launch the batak Desktop application.
+
+          :::tip Updating batak
+          It's best to periodically [update batak](/docs/guides/updating-batak).
+          :::
+        </div>
+        <h3>Option 2: Install via Homebrew</h3>
+        Homebrew downloads the [same app](https://github.com/Homebrew/homebrew-cask/blob/master/Casks/b/block-batak.rb) but can take care of updates too.
+        ```bash
+        brew install --cask block-batak
+        ```
+        ---
+        <div style={{ marginTop: '1rem' }}>
+          :::info Permissions
+          If you're on an Apple Mac M3 and the batak Desktop app shows no window on launch, check and update the following:
+
+          Ensure the `~/.config` directory has read and write access.
+
+          batak needs this access to create the log directory and file. Once permissions are granted, the app should load correctly. For steps on how to do this, refer to the  [Known Issues Guide](/docs/troubleshooting/known-issues#macos-permission-issues)
+          :::
+        </div>
+      </TabItem>
+      <TabItem value="cli" label="batak CLI">
+        Install batak directly from the browser or with [Homebrew](https://brew.sh/).
+
+        <h3 style={{ marginTop: '1rem' }}>Option 1: Install via Download script</h3>
+        Run the following command to install the latest version of batak on macOS:
+
+        ```sh
+        curl -fsSL https://github.com/aaif-batak/batak/releases/download/stable/download_cli.sh | bash
+        ```
+        This script will fetch the latest version of batak and set it up on your system.
+
+        If you'd like to install without interactive configuration, disable `CONFIGURE`:
+
+        ```sh
+        curl -fsSL https://github.com/aaif-batak/batak/releases/download/stable/download_cli.sh | CONFIGURE=false bash
+        ```
+
+        :::tip Updating batak
+        It's best to keep batak updated. To update batak, run:
+        ```sh
+        batak update
+        ```
+        :::
+
+        <h3>Option 2: Install via Homebrew</h3>
+        Homebrew downloads the [a precompiled CLI tool](https://github.com/Homebrew/homebrew-core/blob/master/Formula/b/block-batak-cli.rb) and can take care of updates.
+        ```bash
+        brew install block-batak-cli
+        ```
+      </TabItem>
+    </Tabs>
+  </TabItem>
+
+  <TabItem value="linux" label="Linux">
+    Choose to install the Desktop and/or CLI version of batak:
+
+    <Tabs groupId="interface">
+      <TabItem value="ui" label="batak Desktop" default>
+        Install batak Desktop directly from the browser.
+
+        <h3 style={{ marginTop: '1rem' }}>Install via Download</h3>
+        <LinuxDesktopInstallButtons/>
+
+        <div style={{ marginTop: '1rem' }}>
+          **For Debian/Ubuntu-based distributions:**
+          1. Download the DEB file
+          2. Navigate to the directory where it is saved in a terminal
+          3. Run `sudo dpkg -i (filename).deb`
+          4. Launch batak from the app menu
+
+          **For RHEL ,Fedora/Fedora-based distributions:**
+          1. Download the RPM file
+          2. Navigate to the directory where it is saved in a terminal
+          3. Run `sudo dnf install (filename).rpm`
+          4. Launch batak from the app menu
+
+          :::tip Updating batak
+          It's best to periodically [update batak](/docs/guides/updating-batak).
+          :::
+        </div>
+      </TabItem>
+      <TabItem value="cli" label="batak CLI">
+        Run the following command to install the batak CLI on Linux:
+
+        ```sh
+        curl -fsSL https://github.com/aaif-batak/batak/releases/download/stable/download_cli.sh | bash
+        ```
+        This script will fetch the latest version of batak and set it up on your system.
+
+        If you'd like to install without interactive configuration, disable `CONFIGURE`:
+
+        ```sh
+        curl -fsSL https://github.com/aaif-batak/batak/releases/download/stable/download_cli.sh | CONFIGURE=false bash
+        ```
+
+        :::tip Updating batak
+        It's best to keep batak updated. To update batak, run:
+        ```sh
+        batak update
+        ```
+        :::
+      </TabItem>
+    </Tabs>
+  </TabItem>
+
+  <TabItem value="windows" label="Windows">
+    Choose to install the Desktop and/or CLI version of batak:
+
+    <Tabs groupId="interface">
+      <TabItem value="ui" label="batak Desktop" default>
+        Install batak Desktop with the installer, or use the portable ZIP.
+
+        <h3 style={{ marginTop: '1rem' }}>Install via Download</h3>
+        <WindowsDesktopInstallButtons/>
+
+        <div style={{ marginTop: '1rem' }}>
+          **Installer (recommended):**
+          1. Run the downloaded `Batak-win32-x64-setup.exe` and follow the setup wizard. batak is installed for the current user only, so no administrator rights are needed.
+          2. Launch batak Desktop from the Start Menu or the desktop shortcut.
+
+          To remove batak later, uninstall it from `Installed apps` in Windows Settings. Your settings and sessions are kept.
+
+          **Portable ZIP:**
+          1. Unzip the downloaded zip file.
+          2. Run `Batak.exe` in the unzipped folder to launch batak Desktop.
+
+          Already using the portable ZIP? The [updating guide](/docs/guides/updating-batak) covers switching to the installer.
+
+          :::tip Updating batak
+          It's best to periodically [update batak](/docs/guides/updating-batak).
+          :::
+        </div>
+
+        <details>
+          <summary>Unattended install</summary>
+
+          For scripted and fleet deployments, run the installer with the `/S` switch. It installs batak for the current user under `%LOCALAPPDATA%\Programs\Batak` with no prompts, creates the Start Menu and desktop shortcuts, and does not launch batak.
+
+          ```powershell
+          Start-Process -FilePath .\Batak-win32-x64-setup.exe -ArgumentList '/S' -Wait
+          ```
+
+          To remove it the same way:
+
+          ```powershell
+          Start-Process -FilePath "$env:LOCALAPPDATA\Programs\Batak\Uninstall Batak.exe" -ArgumentList '/currentuser', '/S' -Wait
+          ```
+        </details>
+      </TabItem>
+      <TabItem value="cli" label="batak CLI">
+        To install batak natively on Windows, you need one of the following environments:
+        - **Git Bash** (recommended): Comes with [Git for Windows](https://git-scm.com/download/win)
+        - **MSYS2**: Available from [msys2.org](https://www.msys2.org/)
+        - **PowerShell**: Available on Windows 10/11 by default
+
+        **Git Bash / MSYS2: Standard**
+
+        ```bash
+        curl -fsSL https://github.com/aaif-batak/batak/releases/download/stable/download_cli.sh | bash
+        ```
+
+        To install without interactive configuration, disable `CONFIGURE`:
+
+        ```bash
+        curl -fsSL https://github.com/aaif-batak/batak/releases/download/stable/download_cli.sh | CONFIGURE=false bash
+        ```
+
+        **PowerShell Installation: Standard**
+        Download the PowerShell installation script to your current directory.
+
+        ```powershell
+        Invoke-WebRequest -Uri "https://raw.githubusercontent.com/aaif-batak/batak/main/download_cli.ps1" -OutFile "download_cli.ps1";
+        ```
+        Then run the script to install batak:
+        ```powershell
+        .\download_cli.ps1
+        ```
+
+        :::info Windows PATH Setup
+        If you see a warning that batak is not in your PATH, add the directory batak was installed to.
+
+        If you installed from Git Bash/MSYS2 (default: `%USERPROFILE%\batak`), run the commands the installer prints with that warning. They use the directory batak was actually installed to, including a custom `BATAK_BIN_DIR`, and also update your login profile (such as `~/.bash_profile`) when it doesn't load `~/.bashrc`.
+
+        <details>
+          <summary>Installed from PowerShell (default: `%USERPROFILE%\.local\bin`)</summary>
+          ```powershell
+          # Add to your PowerShell profile
+          $profilePath = $PROFILE
+          if (!(Test-Path $profilePath)) { New-Item -Path $profilePath -ItemType File -Force }
+          Add-Content -Path $profilePath -Value '$env:PATH = "$env:USERPROFILE\.local\bin;$env:PATH"'
+          # Reload profile or restart PowerShell
+          . $PROFILE
+          ```
+        </details>
+
+        Shell profiles only affect that shell. To make batak available in every new terminal and in apps started outside of it, add the install directory to your Windows user PATH from PowerShell, then open a new terminal. For a Git Bash/MSYS2 install:
+
+        ```powershell
+        [Environment]::SetEnvironmentVariable('Path', [Environment]::GetEnvironmentVariable('Path', 'User') + ";$env:USERPROFILE\batak", 'User')
+        ```
+
+        For a PowerShell install, use `$env:USERPROFILE\.local\bin` instead.
+
+        After updating your PATH, you can run `batak` commands from any directory.
+        :::
+
+        <details>
+        <summary>Install via Windows Subsystem for Linux (WSL)</summary>
+
+          We recommend running the batak CLI natively on Windows, but you can use WSL if you prefer a Linux-like environment.
+
+          1. Open [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell-on-windows) as Administrator and install WSL and the default Ubuntu distribution:
+
+          ```bash
+          wsl --install
+          ```
+
+          2. If prompted, restart your computer to complete the WSL installation. Once restarted, or if WSL is already installed, launch your Ubuntu shell by running:
+
+          ```bash
+          wsl -d Ubuntu
+          ```
+
+          3. Run the batak installation script:
+          ```bash
+          curl -fsSL https://github.com/aaif-batak/batak/releases/download/stable/download_cli.sh | bash
+          ```
+          :::tip
+            If you encounter any issues on download, you might need to install `bzip2` to extract the downloaded file:
+
+            ```bash
+            sudo apt update && sudo apt install bzip2 -y
+            ```
+          :::
+
+          If you'd like to install without interactive configuration, disable `CONFIGURE`:
+
+          ```sh
+          curl -fsSL https://github.com/aaif-batak/batak/releases/download/stable/download_cli.sh | CONFIGURE=false bash
+          ```
+
+          If needed, add batak to your path:
+
+          ```
+          echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.bashrc
+          echo 'export OPENAI_API_KEY=your_api_key' >> ~/.bashrc
+          source ~/.bashrc
+          ```
+
+        </details>
+      </TabItem>
+    </Tabs>
+  </TabItem>
+</Tabs>
+
+## Set LLM Provider
+batak works with [supported LLM providers][providers] that give batak the AI intelligence it needs to understand your requests. On first use, you'll be prompted to configure your preferred provider.
+
+<Tabs groupId="interface">
+  <TabItem value="ui" label="batak Desktop" default>
+    On the welcome screen the first time you open batak, choose how to configure a provider:
+    <OnboardingProviderSetup />
+  </TabItem>
+  <TabItem value="cli" label="batak CLI">
+    The CLI automatically enters configuration mode where you can choose how to configure a provider:
+
+    - **OpenRouter Login** - Sign in with OpenRouter to automatically configure models
+    - **Tetrate Agent Router Service Login** - Sign in with Tetrate Agent Router Service to automatically configure models
+    - **Manual Configuration** - Choose a provider and enter credentials manually
+
+    Example configuration flow:
+
+    ```
+    ┌   batak-configure
+    │
+    ◇ How would you like to set up your provider?
+    │ Tetrate Agent Router Service Login
+    │
+    Opening browser for Tetrate Agent Router Service authentication...
+    [batak opens the browser and prints details]
+
+    Authentication complete!
+
+    Configuring Tetrate Agent Router Service...
+    ✓ Tetrate Agent Router Service configuration complete
+    ✓ Models configured successfully
+
+    Testing configuration...
+    ✓ Configuration test passed!
+    ✓ Developer extension enabled!
+    └ Tetrate Agent Router Service setup complete! You can now use batak.
+  ```
+
+  :::info Windows Users
+  If you choose to manually configure a provider, when prompted during configuration, choose to not store to keyring. If you encounter keyring errors when setting API keys, you can set environment variables manually instead:
+
+  ```bash
+  export OPENAI_API_KEY={your_api_key}
+  ```
+
+  Then run `batak configure` again. batak will detect the environment variable and display:
+
+  ```
+  ● OPENAI_API_KEY is set via environment variable
+  ```
+
+  To make API keys persist across sessions, add them to your shell profile:
+  ```bash
+  echo 'export OPENAI_API_KEY=your_api_key' >> ~/.bashrc
+  source ~/.bashrc
+  ```
+  :::
+  </TabItem>
+</Tabs>
+
+:::tip
+<ModelSelectionTip />
+:::
+
+:::info Free Credits Offer
+You'll receive $10 in free credits the first time you automatically authenticate with Tetrate through batak. This offer is available to both new and existing Tetrate users.
+:::
+
+## Update Provider
+You can change your LLM provider and/or model or update your API key at any time.
+
+<Tabs groupId="interface">
+  <TabItem value="ui" label="batak Desktop" default>
+    1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
+    2. Click the `Settings` button on the sidebar.
+    3. Click the `Models` tab.
+    4. Choose to update your provider, switch models, or click `Reset Provider and Model` to clear your settings and return to the welcome screen. See details about these [configuration options](/docs/getting-started/providers#configure-provider-and-model).
+  </TabItem>
+  <TabItem value="cli" label="batak CLI">
+    1. Run the following command:
+    ```sh
+    batak configure
+    ```
+    2. Select `Configure Providers` from the menu.
+    3. Follow the prompts to choose your LLM provider and enter or update your API key.
+
+    **Example:**
+
+    To select an option during configuration, use the up and down arrows to highlight your choice then press Enter.
+
+    ```
+    ┌   batak-configure
+    │
+    ◇ What would you like to configure?
+    │ Configure Providers
+    │
+    ◇ Which model provider should we use?
+    │ Google Gemini
+    │
+    ◇ Provider Google Gemini requires GOOGLE_API_KEY, please enter a value
+    │▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪▪
+    │
+    ◇ Enter a model from that provider:
+    │ gemini-2.0-flash-exp
+    │
+    ◇  Hello there! You're all set to use me, so please ask away!
+    │
+    └  Configuration saved successfully
+    ```
+  </TabItem>
+</Tabs>
+
+<RateLimits />
+
+## Running batak
+
+<Tabs groupId="interface">
+    <TabItem value="ui" label="batak Desktop" default>
+        Starting a session in the batak Desktop is straightforward. After choosing your provider, you'll see the session interface ready for use.
+
+        Type your questions, tasks, or instructions directly into the input field, and batak will get to work immediately.
+    </TabItem>
+    <TabItem value="cli" label="batak CLI">
+        From your terminal, navigate to the directory you'd like to start from and run:
+        ```sh
+        batak session
+        ```
+    </TabItem>
+</Tabs>
+
+## Shared Configuration Settings
+
+The batak CLI and Desktop UI share all core configurations, including LLM provider settings, model selection, and extension configurations. When you install or configure extensions in either interface, the settings are stored in a central location, making them available to both the Desktop application and CLI. This makes it convenient to switch between interfaces while maintaining consistent settings. For more information, visit the [Config Files][config-files] guide.
+
+:::info
+While core configurations are shared between interfaces, extensions have flexibility in how they store authentication credentials. Some extensions may use the shared config files while others implement their own storage methods.
+:::
+
+<Tabs groupId="interface">
+    <TabItem value="ui" label="batak Desktop" default>
+        Navigate to shared configurations through:
+        1. Click the <PanelLeft className="inline" size={16} /> button in the top-left to open the sidebar.
+        2. Click the `Settings` button on the sidebar.
+    </TabItem>
+    <TabItem value="cli" label="batak CLI">
+        Use the following command to manage shared configurations:
+        ```sh
+        batak configure
+        ```
+    </TabItem>
+</Tabs>
+
+## Pin a batak version in CI/CD
+In CI/CD (and other automated, non-interactive environments), pin a specific version with `BATAK_VERSION` to make installs reproducible and avoid 404s when downloading the batak CLI binary assets if the `stable` release tag doesn’t include them.
+
+See [CI/CD Environments](/docs/tutorials/cicd) for a complete example and usage details.
+
+## Generate manpages for Linux distributions
+
+If you're packaging batak for a Linux distribution or creating a custom build, you can generate Unix manpages from the CLI command definitions:
+
+```bash
+just generate-manpages
+```
+
+This creates ROFF-formatted manpages in `target/man/` (e.g., `batak.1`, `batak-session.1`) that can be installed to `/usr/share/man/man1/` to provide offline documentation via the `man` command.
+
+Manpage generation requires the batak source repository and is intended for distribution packagers preparing packages for Fedora, Debian, and other Linux distributions. See the [generate_manpages.rs source](https://github.com/aaif-batak/batak/blob/main/crates/batak-cli/src/bin/generate_manpages.rs) for implementation details.
+
+## Additional Resources
+
+You can also configure Extensions to extend batak's functionality, including adding new ones or toggling them on and off. For detailed instructions, visit the [Using Extensions Guide][using-extensions].
+
+[using-extensions]: /docs/getting-started/using-extensions
+[providers]: /docs/getting-started/providers
+[handling-rate-limits]: /docs/guides/handling-llm-rate-limits-with-batak
+[mcp]: https://www.anthropic.com/news/model-context-protocol
+[config-files]: /docs/guides/config-files.md

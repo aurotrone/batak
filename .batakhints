@@ -1,0 +1,5 @@
+AGENTS.md is the main guide to this repository (structure, commands, rules); batak loads it alongside this file.
+
+Notes AGENTS.md doesn't cover:
+- implement non-trivial features in the batak crate (crates/batak), then call them from batak-cli for the CLI
+- when starting, look at unstaged changes to see what is being worked on

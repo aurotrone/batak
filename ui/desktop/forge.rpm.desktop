@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Batak
+Exec=/usr/lib/Batak/Batak %U
+Icon=/usr/share/pixmaps/Batak.png
+Terminal=false
+Type=Application
+Categories=Development;
+MimeType=x-scheme-handler/batak;

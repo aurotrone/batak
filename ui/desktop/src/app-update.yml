@@ -1,0 +1,6 @@
+provider: github
+owner: aaif-batak
+repo: batak
+updaterCacheDirName: batak-updater
+publisherName:
+  - 'CN="LF Open Source, LLC", O="LF Open Source, LLC", L=Laguna Beach, S=California, C=US'

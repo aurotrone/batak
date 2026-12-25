@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "workspaces": [
+    "batak-acp-client",
+    "batak-acp",
+    "desktop",
+    "batak-binary/*"
+  ],
+  "scripts": {
+    "changeset": "changeset",
+    "version": "changeset version",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.0.3"
+  }
+}

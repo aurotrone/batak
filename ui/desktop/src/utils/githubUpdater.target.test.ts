@@ -1,0 +1,161 @@
+import * as fs from 'node:fs/promises';
+import * as os from 'node:os';
+import * as path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
+import { isTargetWritable, resolveInstallTarget } from './githubUpdater';
+
+const tempDirs: string[] = [];
+const originalPlatform = process.platform;
+
+function setPlatform(platform: typeof process.platform): void {
+  Object.defineProperty(process, 'platform', { value: platform, configurable: true });
+}
+
+async function makeTempDir(): Promise<string> {
+  const dir = await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()), 'batak-target-test-'));
+  tempDirs.push(dir);
+  return dir;
+}
+
+async function makeInstallDir(root: string, name: string): Promise<string> {
+  const installDir = path.join(root, name);
+  await fs.mkdir(path.join(installDir, 'resources'), { recursive: true });
+  await fs.mkdir(path.join(installDir, 'locales'), { recursive: true });
+  await fs.writeFile(path.join(installDir, 'resources', 'app.asar'), 'asar');
+  await fs.writeFile(path.join(installDir, 'locales', 'en-US.pak'), 'pak');
+  const exePath = path.join(installDir, originalPlatform === 'win32' ? 'Batak.exe' : 'batak');
+  await fs.writeFile(exePath, 'binary');
+  return exePath;
+}
+
+afterEach(async () => {
+  setPlatform(originalPlatform);
+  await Promise.all(tempDirs.splice(0).map((dir) => fs.rm(dir, { recursive: true, force: true })));
+});
+
+describe('resolveInstallTarget', () => {
+  it('resolves the .app bundle on macOS', async () => {
+    setPlatform('darwin');
+    // The mocked platform does not change `path`, which stays the host
+    // implementation, so build the expectation the same way the code under test
+    // does instead of hardcoding POSIX separators.
+    const bundlePath = path.resolve('/Applications/Batak.app');
+    const exePath = path.join(bundlePath, 'Contents', 'MacOS', 'Batak');
+
+    await expect(resolveInstallTarget(exePath)).resolves.toEqual({
+      targetPath: bundlePath,
+      relaunchPath: bundlePath,
+      executableRelativePath: path.join('Contents', 'MacOS', 'Batak'),
+    });
+  });
+
+  it('rejects a macOS executable that is not inside a bundle', async () => {
+    setPlatform('darwin');
+
+    await expect(resolveInstallTarget('/usr/local/bin/batak')).rejects.toThrow(
+      /Could not locate running .app bundle/
+    );
+  });
+
+  it('accepts a packaged install directory on other platforms', async () => {
+    setPlatform('linux');
+    const root = await makeTempDir();
+    const exePath = await makeInstallDir(root, 'batak-linux-x64');
+
+    await expect(resolveInstallTarget(exePath)).resolves.toEqual({
+      targetPath: path.dirname(exePath),
+      relaunchPath: exePath,
+      executableRelativePath: path.basename(exePath),
+    });
+  });
+
+  it('refuses to update when the executable parent is not a packaged app directory', async () => {
+    setPlatform('linux');
+    const root = await makeTempDir();
+    const exePath = path.join(root, 'batak');
+    await fs.writeFile(exePath, 'binary');
+    await fs.writeFile(path.join(root, 'tax-return.pdf'), 'important');
+
+    await expect(resolveInstallTarget(exePath)).rejects.toThrow(
+      /does not look like an app install directory/
+    );
+  });
+
+  it('refuses to update when the install directory is a shared directory', async () => {
+    setPlatform('linux');
+    const root = await makeTempDir();
+    const exePath = await makeInstallDir(root, 'Downloads');
+
+    await expect(resolveInstallTarget(exePath)).rejects.toThrow(/is a shared directory/);
+  });
+
+  it('refuses to update a plausibly named directory shared with unrelated files', async () => {
+    setPlatform('linux');
+    const root = await makeTempDir();
+    const exePath = await makeInstallDir(root, 'Stuff');
+    await fs.writeFile(path.join(path.dirname(exePath), 'tax-return.pdf'), 'important');
+
+    await expect(resolveInstallTarget(exePath)).rejects.toThrow(/is not dedicated to the app/);
+  });
+
+  it('refuses to update when the install directory is missing Electron runtime directories', async () => {
+    setPlatform('linux');
+    const root = await makeTempDir();
+    const installDir = path.join(root, 'batak-linux-x64');
+    await fs.mkdir(path.join(installDir, 'resources'), { recursive: true });
+    await fs.writeFile(path.join(installDir, 'resources', 'app.asar'), 'asar');
+    const exePath = path.join(installDir, 'batak');
+    await fs.writeFile(exePath, 'binary');
+
+    await expect(resolveInstallTarget(exePath)).rejects.toThrow(
+      /does not look like an app install directory/
+    );
+  });
+
+  it('refuses to update when the install directory is the home directory', async () => {
+    setPlatform('linux');
+    const home = path.resolve(os.homedir());
+
+    await expect(resolveInstallTarget(path.join(home, 'batak'))).rejects.toThrow(
+      /Refusing to auto-update/
+    );
+  });
+
+  it('refuses to update a copy set up by the Windows installer', async () => {
+    setPlatform('win32');
+    const root = await makeTempDir();
+    const exePath = await makeInstallDir(root, 'Batak');
+    const uninstaller = `Uninstall ${path.basename(exePath, '.exe')}.exe`;
+    await fs.writeFile(path.join(path.dirname(exePath), uninstaller), 'binary');
+
+    await expect(resolveInstallTarget(exePath)).rejects.toThrow(/was set up by the installer/);
+  });
+});
+
+describe('isTargetWritable', () => {
+  it('accepts an install whose folder is writable without leaving anything behind', async () => {
+    const root = await makeTempDir();
+    const target = path.join(root, 'Batak.app');
+    await fs.mkdir(target);
+
+    await expect(isTargetWritable(target)).resolves.toBe(true);
+    expect(await fs.readdir(root)).toEqual(['Batak.app']);
+  });
+
+  it.skipIf(process.platform === 'win32' || process.getuid?.() === 0)(
+    'rejects a writable install inside a folder that is not writable',
+    async () => {
+      const root = await makeTempDir();
+      const parent = path.join(root, 'Applications');
+      const target = path.join(parent, 'Batak.app');
+      await fs.mkdir(target, { recursive: true });
+      await fs.chmod(parent, 0o555);
+
+      try {
+        await expect(isTargetWritable(target)).resolves.toBe(false);
+      } finally {
+        await fs.chmod(parent, 0o755);
+      }
+    }
+  );
+});
