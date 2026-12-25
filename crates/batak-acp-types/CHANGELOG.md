@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0-alpha.17](https://github.com/aurotrone/batak/releases/tag/oi-kit-v0.1.0-alpha.17) - 2026-12-25
+
+### Other
+
+- Batak initial release
+
 ## [0.1.0-alpha.16](https://github.com/aaif-batak/batak/compare/oi-kit-v0.1.0-alpha.15...oi-kit-v0.1.0-alpha.16) - 2026-11-25
 
 ### Fixed
