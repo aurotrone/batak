@@ -21,6 +21,75 @@ importers:
         specifier: ^3.0.3
         version: 3.0.3
 
+  batak-acp:
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.6
+      prettier:
+        specifier: ^3.10.1
+        version: 3.10.1
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+    optionalDependencies:
+      '@aaif/batak-binary-darwin-arm64':
+        specifier: workspace:*
+        version: link:../batak-binary/batak-binary-darwin-arm64
+      '@aaif/batak-binary-darwin-x64':
+        specifier: workspace:*
+        version: link:../batak-binary/batak-binary-darwin-x64
+      '@aaif/batak-binary-linux-arm64':
+        specifier: workspace:*
+        version: link:../batak-binary/batak-binary-linux-arm64
+      '@aaif/batak-binary-linux-x64':
+        specifier: workspace:*
+        version: link:../batak-binary/batak-binary-linux-x64
+      '@aaif/batak-binary-win32-x64':
+        specifier: workspace:*
+        version: link:../batak-binary/batak-binary-win32-x64
+
+  batak-acp-client:
+    dependencies:
+      '@modelcontextprotocol/ext-apps':
+        specifier: ^1.7.5
+        version: 1.7.5(@modelcontextprotocol/sdk@1.32.2(supports-color@7.2.0)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
+      '@modelcontextprotocol/sdk':
+        specifier: ^1.32.2
+        version: 1.32.2(supports-color@7.2.0)(zod@4.6.7)
+      zod:
+        specifier: ^4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@agentclientprotocol/sdk':
+        specifier: 2.9.1
+        version: 2.9.1(zod@4.6.7)
+      '@hey-api/openapi-ts':
+        specifier: ^0.99.0
+        version: 0.99.0(magicast@0.5.5)(typescript@6.0.3)
+      '@types/node':
+        specifier: ^26.6.6
+        version: 26.6.6
+      prettier:
+        specifier: ^3.10.1
+        version: 3.10.1
+      tsx:
+        specifier: ^4.23.15
+        version: 4.23.15
+      typescript:
+        specifier: ~6.0.3
+        version: 6.0.3
+
+  batak-binary/batak-binary-darwin-arm64: {}
+
+  batak-binary/batak-binary-darwin-x64: {}
+
+  batak-binary/batak-binary-linux-arm64: {}
+
+  batak-binary/batak-binary-linux-x64: {}
+
+  batak-binary/batak-binary-win32-x64: {}
+
   desktop:
     dependencies:
       '@aaif/batak-acp-client':
@@ -117,8 +186,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0(supports-color@7.2.0)
       framer-motion:
-        specifier: ^14.14.0
-        version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^15.0.3
+        version: 15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       katex:
         specifier: 0.16.47
         version: 0.16.47
@@ -348,75 +417,6 @@ importers:
       vitest:
         specifier: ^5.1.1
         version: 5.1.1(@opentelemetry/api@1.9.0)(@types/node@26.6.6)(@vitest/coverage-v8@5.1.1)(@vitest/ui@5.1.1)(jsdom@31.0.1(@noble/hashes@1.8.0))(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.50.0)(tsx@4.23.15)(yaml@2.9.1))
-
-  batak-acp:
-    devDependencies:
-      '@types/node':
-        specifier: ^26.6.6
-        version: 26.6.6
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
-      typescript:
-        specifier: ~6.0.3
-        version: 6.0.3
-    optionalDependencies:
-      '@aaif/batak-binary-darwin-arm64':
-        specifier: workspace:*
-        version: link:../batak-binary/batak-binary-darwin-arm64
-      '@aaif/batak-binary-darwin-x64':
-        specifier: workspace:*
-        version: link:../batak-binary/batak-binary-darwin-x64
-      '@aaif/batak-binary-linux-arm64':
-        specifier: workspace:*
-        version: link:../batak-binary/batak-binary-linux-arm64
-      '@aaif/batak-binary-linux-x64':
-        specifier: workspace:*
-        version: link:../batak-binary/batak-binary-linux-x64
-      '@aaif/batak-binary-win32-x64':
-        specifier: workspace:*
-        version: link:../batak-binary/batak-binary-win32-x64
-
-  batak-acp-client:
-    dependencies:
-      '@modelcontextprotocol/ext-apps':
-        specifier: ^1.7.5
-        version: 1.7.5(@modelcontextprotocol/sdk@1.32.2(supports-color@7.2.0)(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(zod@4.6.7)
-      '@modelcontextprotocol/sdk':
-        specifier: ^1.32.2
-        version: 1.32.2(supports-color@7.2.0)(zod@4.6.7)
-      zod:
-        specifier: ^4.6.7
-        version: 4.6.7
-    devDependencies:
-      '@agentclientprotocol/sdk':
-        specifier: 2.9.1
-        version: 2.9.1(zod@4.6.7)
-      '@hey-api/openapi-ts':
-        specifier: ^0.99.0
-        version: 0.99.0(magicast@0.5.5)(typescript@6.0.3)
-      '@types/node':
-        specifier: ^26.6.6
-        version: 26.6.6
-      prettier:
-        specifier: ^3.10.1
-        version: 3.10.1
-      tsx:
-        specifier: ^4.23.15
-        version: 4.23.15
-      typescript:
-        specifier: ~6.0.3
-        version: 6.0.3
-
-  batak-binary/batak-binary-darwin-arm64: {}
-
-  batak-binary/batak-binary-darwin-x64: {}
-
-  batak-binary/batak-binary-linux-arm64: {}
-
-  batak-binary/batak-binary-linux-x64: {}
-
-  batak-binary/batak-binary-win32-x64: {}
 
 packages:
 
@@ -3555,8 +3555,8 @@ packages:
   fraction.js@5.3.4:
     resolution: {integrity: sha512-1X1NTtiJphryn/uLQz3whtY6jK3fTqoE3ohKs0tT+Ujr1W59oopxmoEh7Lu5p6vBaPbgoM0bzveAW4Qi5RyWDQ==}
 
-  framer-motion@14.14.0:
-    resolution: {integrity: sha512-fidRX0VzkZdA9OovFiBSzJtt9/jLcJpna78Z+KCqQQZIWoIpN3tOhEXAhhAw/FObUUh+o3Y18yx1F4BP0mVJ8Q==}
+  framer-motion@15.0.3:
+    resolution: {integrity: sha512-JTZdDOaGU8bSoBSuZfgd6ChDjS69q3ikNblzl0BCzYAT54thl14AO3/l8vzJDZljazP1/Kf7AviquG89TkpJVA==}
     peerDependencies:
       react: ^19.2.8
       react-dom: ^19.2.8
@@ -4573,11 +4573,11 @@ packages:
     resolution: {integrity: sha512-FP+p8RB8OWpF3YZBCrP5gtADmtXApB5AMLn+vdyA+PyxCjrCs00mjyUozssO33cwDeT3wNGdLxJ5M//YqtHAJw==}
     hasBin: true
 
-  motion-dom@14.14.0:
-    resolution: {integrity: sha512-IAxcKhYkuQA2W0Tlx1AvVgImfqEoF3/t3IovbPQJlYkefmGsmrXjn967lMII5VmFmLpQEab4+ZkHo/ijJ4Esig==}
+  motion-dom@15.0.3:
+    resolution: {integrity: sha512-eqM+FHP/Xs49ZkeDbb6FTUeq/XETWiUgKESk5eMRhPYU2F0rg9plGEjMDw9q6+5GNSHjtl8VeOVJdCfHF5qsRQ==}
 
-  motion-utils@14.7.0:
-    resolution: {integrity: sha512-woO0/Nb7ys75f94fjvQi/6leiHGvZUYkeHUPEZ3vxsV+9OpEVhkxp01x8MlRwX0zt31EqgXsKDAoBoJLC148Tw==}
+  motion-utils@15.0.0:
+    resolution: {integrity: sha512-n1UOgSR8ec3XouH9/QG9JCPYgnzzETEAYtbb1CzMHgm2n2hz+udAY30PzyecDOsSBd8Mh7ZdOq3VwyqQieAnFg==}
 
   mrmime@2.0.1:
     resolution: {integrity: sha512-Y3wQdFg2Va6etvQ5I82yUhGdsKrcYox6p7FfL1LbK2J4V01F9TGlepTIhnK24t7koZibmg82KGglhA1XK5IsLQ==}
@@ -9571,11 +9571,10 @@ snapshots:
 
   fraction.js@5.3.4: {}
 
-  framer-motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+  framer-motion@15.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:
-      motion-dom: 14.14.0
-      motion-utils: 14.7.0
-      tslib: 2.8.1
+      motion-dom: 15.0.3
+      motion-utils: 15.0.0
     optionalDependencies:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -10866,11 +10865,11 @@ snapshots:
     dependencies:
       minimist: 1.2.8
 
-  motion-dom@14.14.0:
+  motion-dom@15.0.3:
     dependencies:
-      motion-utils: 14.7.0
+      motion-utils: 15.0.0
 
-  motion-utils@14.7.0: {}
+  motion-utils@15.0.0: {}
 
   mrmime@2.0.1: {}
 
